@@ -1,0 +1,114 @@
+@font-face {
+    font-family: 'ABC Diatype';
+    src: local('ABC Diatype'), url('ABC-Diatype.woff2') format('woff2'),
+         url('ABC-Diatype.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+*, *::after, *::before {
+    box-sizing: border-box;
+    font-family: 'ABC Diatype', Arial, Helvetica, sans-serif;
+    font-size: x-large;
+    color: #d3d3d3;
+}
+
+body {
+    background-color: #d3d3d3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'ABC Diatype', Arial, Helvetica, sans-serif;
+}
+
+.clock {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background-color: black;
+    border-radius: 50%;
+    /* border: 5px solid #d3d3d3; */
+}
+
+.clock .number {
+    font-size: 1.5rem;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transform: rotate(var(--rotation));
+    --rotation: 0;
+    font-family: 'ABC Diatype', Arial, Helvetica, sans-serif;
+}
+
+.clock .number1 {--rotation: 30deg;}
+.clock .number2 {--rotation: 60deg;}
+.clock .number3 {--rotation: 90deg;}
+.clock .number4 {--rotation: 120deg;}
+.clock .number5 {--rotation: 150deg;}
+.clock .number6 {--rotation: 180deg;}
+.clock .number7 {--rotation: 210deg;}
+.clock .number8 {--rotation: 240deg;}
+.clock .number9 {--rotation: 270deg;}
+.clock .number10 {--rotation: 300deg;}
+.clock .number11 {--rotation: 330deg;}
+
+/* Triangular Hands - use clip-path for triangle shape */
+.clock .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    z-index: 10;
+    transform: translateX(-50%) rotate(calc(var(--rotation) * 1deg));
+    --rotation: 0;
+    /* Remove rounded edges & background */
+    background: none;
+    border-radius: 0;
+    /* Reset border so triangle is sharp */
+    /* We'll define the triangle in each variant below */
+}
+
+/* Hour hand triangle */
+.clock .hand.hour {
+    width: 15px;
+    height: 35%;
+    /* Create an isosceles triangle pointing up */
+    background: #d3d3d3;
+    /* border: 2.5px solid white; */
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+/* Minute hand triangle */
+.clock .hand.minute {
+    width: 10px;
+    height: 40%;
+    background: #d3d3d3;
+    /* border: 2.5px solid white; */
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+/* Second hand triangle */
+.clock .hand.second {
+    width: 5px;
+    height: 45%;
+    background: rgb(50, 255, 0);
+    /* border: 2.5px solid white; */
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.clock::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    top: 50%;
+    left: 50%;
+    background-color: #d3d3d3;
+    border: 2.5px solid black;
+    z-index: 11;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
